@@ -1,0 +1,17 @@
+Lorenz-96 field: T_slow 2.048, T_fast 0.128; sigma_y 4.06 (mean over trajectories); 9 scored octaves
+calibration (seed 0): NRMSE 0.393; (b) slow band x 0.571; (c) fast band rotated by 60.0 deg; (d) noise std 1.597
+(d), seed 0: the highest octave holds 1.2% of the variance and 77% of the band-balanced NMSE average
+
+mean (sd) over trajectories [0, 1, 2, 3, 4], full ring
+reconstruction                  rmse             rel      ssim_space         ssim_st           bb_ce          r_slow        rho_slow          r_fast        rho_fast
+Fast band missing       1.595 (0.004)    0.393 (0.001)    0.393 (0.007)    0.422 (0.006)    0.456 (0.001)    0.997 (0.001)    0.999 (0.000)    0.075 (0.004)    0.180 (0.008)
+Slow band damped        1.591 (0.006)    0.392 (0.001)    0.667 (0.007)    0.664 (0.007)    0.072 (0.000)    0.573 (0.000)    1.000 (0.000)    0.995 (0.000)    0.999 (0.000)
+Fast band mistimed      1.595 (0.004)    0.393 (0.001)    0.578 (0.004)    0.602 (0.004)    0.232 (0.001)    0.999 (0.000)    0.999 (0.000)    0.996 (0.000)    0.509 (0.001)
+Noise added             1.597 (0.001)    0.394 (0.001)    0.624 (0.003)    0.673 (0.002)    0.145 (0.001)    1.004 (0.000)    0.997 (0.000)    1.400 (0.002)    0.714 (0.001)
+
+held-out sensors vs full ring, rel      max |difference| 0.0056
+held-out sensors vs full ring, bb_ce    max |difference| 0.0018
+held-out sensors vs full ring, r_slow   max |difference| 0.0034
+held-out sensors vs full ring, rho_slow max |difference| 0.0001
+held-out sensors vs full ring, r_fast   max |difference| 0.0052
+held-out sensors vs full ring, rho_fast max |difference| 0.0066

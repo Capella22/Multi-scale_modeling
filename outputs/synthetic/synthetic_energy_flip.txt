@@ -1,0 +1,14 @@
+Duffing-FHN: T_slow 36.6, T_fast 6.7, 6 scored octaves; Lorenz-96: T_slow 2.048, T_fast 0.128, 9 scored octaves
+
+(a) Lorenz-96 sweep (mean over trajectories [0, 1, 2]): fast-band share 4% to 77%
+    NRMSE, fast band removed: 0.20 to 0.87; slow band removed: 0.98 to 0.48
+    SSIM curves cross at a fast-band share of 13%
+    BB-CE, both defects, all shares and trajectories: 0.42 to 0.56
+
+(b)-(d) one band x0.5, held-out sensors:      NRMSE   temporal SSIM   BB-CE
+  Duffing-FHN (fast-band share 83%)
+    slow x0.5                                  0.20          0.82      0.10
+    fast x0.5                                  0.46          0.63      0.10
+  Lorenz-96 (fast-band share 15%)
+    slow x0.5                                  0.46          0.62      0.10
+    fast x0.5                                  0.19          0.80      0.09

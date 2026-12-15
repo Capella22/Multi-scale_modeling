@@ -1,0 +1,24 @@
+data: oisst_eqpac_140w_1982-01-01_2025-12-31.npz, 60 x 40 cells, lat -4.875..9.875, lon -144.875..-135.125
+  1999-01-01 .. 2025-12-31: 9862 days, 17 missing days filled (longest gap 9 days), 2-day means: 4931 samples
+  training 3104, validation 547, test 1278 samples; 2 discarded (across a split boundary)
+  split dates {'train': ['1999-01-01', '2015-12-30'], 'val': ['2016-01-02', '2018-12-30'], 'test': ['2019-01-02', '2025-12-31']}
+evaluation: 2364 held-out cells, 1278 test samples; f_lo = 1/511 d, f_hi = 1/4.0 d
+  physical bands (energy share of the test record, held-out cells): interannual 511-inf d 43.1%, seasonal 100-511 d 43.7%, intraseasonal 60-100 d 2.4%, TIW 15-60 d 9.1%, synoptic 4-15 d 1.7%
+  octave bank: 6 scored octaves, periods 511, 256, 128, 64, 32, 16, 8 d
+parameters (stage 1): SHRED 709536 (0.71 M), DeepONet 447233 (0.45 M), Senseiver 405057 (0.41 M)
+
+model                        RMSE            SSIM            BB-CE           sensor err  seasonal (43.7%) intraseas (2.4%) TIW (9.1%)  synoptic (1.7%)   (r / rho per band)
+Climatology (no sensors)     0.888 +- 0.000  0.570 +- 0.000  0.782 +- 0.000  0.891       0.87 / 0.88   0.02 / 0.00   0.00 / 0.00   0.00 / -0.00  
+Ridge                        0.244 +- 0.015  0.737 +- 0.011  0.168 +- 0.018  0.078       0.99 / 0.99   0.90 / 0.89   0.87 / 0.86   0.69 / 0.65  
+SHRED                        0.278 +- 0.015  0.703 +- 0.010  0.226 +- 0.019  0.209       0.98 / 0.98   0.86 / 0.86   0.81 / 0.81   0.59 / 0.53  
+SHRED + correction           0.237 +- 0.018  0.763 +- 0.012  0.145 +- 0.019  0.035       0.99 / 0.99   0.91 / 0.90   0.91 / 0.87   0.85 / 0.67  
+  Delta                      -15%                                 -36%
+DeepONet                     0.336 +- 0.017  0.692 +- 0.013  0.258 +- 0.020  0.288       0.99 / 0.97   0.89 / 0.81   0.77 / 0.78   0.62 / 0.50  
+DeepONet + correction        0.237 +- 0.020  0.767 +- 0.015  0.146 +- 0.019  0.044       0.99 / 0.99   0.92 / 0.90   0.91 / 0.87   0.85 / 0.67  
+  Delta                      -30%                                 -44%
+Senseiver                    0.274 +- 0.017  0.709 +- 0.015  0.200 +- 0.019  0.198       1.00 / 0.99   0.90 / 0.87   0.86 / 0.82   0.77 / 0.55  
+Senseiver + correction       0.244 +- 0.019  0.747 +- 0.016  0.156 +- 0.020  0.093       0.99 / 0.99   0.92 / 0.90   0.91 / 0.86   0.88 / 0.64  
+  Delta                      -11%                                 -22%
+
+interannual band (not scored), concordance error: Climatology (no sensors) 0.992, Ridge 0.003, SHRED 0.006, SHRED + correction 0.004, DeepONet 0.016, DeepONet + correction 0.004, Senseiver 0.006, Senseiver + correction 0.005
+BB-CE on the octave bank: Climatology (no sensors) 0.713, Ridge 0.137, SHRED 0.183, SHRED + correction 0.118, DeepONet 0.228, DeepONet + correction 0.120, Senseiver 0.165, Senseiver + correction 0.127

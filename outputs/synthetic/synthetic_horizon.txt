@@ -1,0 +1,27 @@
+Lorenz-96: T_slow 2.048, T_fast 0.128; leads [0.02, 0.05, 0.1, 0.2, 0.4, 0.8, 1.6, 3.2]
+
+NRMSE
+  Perfect twin            0.00   0.00   0.03   0.30   0.53   0.58   0.67   0.95
+  Ensemble mean           0.01   0.01   0.11   0.35   0.43   0.45   0.52   0.73
+  Closure (slow only)     0.39   0.39   0.40   0.40   0.40   0.42   0.51   0.74
+  No downscale            0.06   0.24   0.44   0.55   0.59   0.72   1.17   1.44
+  Hallucinated fast       0.56   0.56   0.56   0.56   0.56   0.58   0.67   0.96
+BB-CE
+  Perfect twin            0.00   0.00   0.00   0.18   0.49   0.55   0.59   0.69
+  Ensemble mean           0.00   0.00   0.04   0.34   0.52   0.54   0.57   0.68
+  Closure (slow only)     0.54   0.54   0.54   0.54   0.54   0.55   0.58   0.68
+  No downscale            0.00   0.14   0.37   0.52   0.55   0.59   0.86   0.95
+  Hallucinated fast       0.56   0.56   0.56   0.56   0.56   0.56   0.59   0.69
+band-balanced mean of NMSE_b (octaves)
+  Perfect twin            0.00   0.00   0.00   0.47   1.43   1.59   2.05   3.60
+  Ensemble mean           0.00   0.00   0.07   0.52   0.73   0.77   0.92   1.36
+  Closure (slow only)     0.56   0.56   0.56   0.56   0.57   0.58   0.69   1.09
+  No downscale            0.01   0.29   0.86   1.46   1.60   1.87   3.64   7.52
+  Hallucinated fast       1.11   1.11   1.11   1.11   1.12   1.17   1.61   3.16
+
+fast-band skill horizon (first lead with rho_fast < 0.5) and free-run fast-band energy error |log r^2|
+  Perfect twin           horizon 0.277 = 2.16 T_fast   |log r^2| 0.03
+  Ensemble mean          horizon 0.245 = 1.92 T_fast   |log r^2| 1.59
+  Closure (slow only)    horizon 0.016 = 0.12 T_fast   |log r^2| 2.08
+  No downscale           horizon 0.095 = 0.74 T_fast   |log r^2| 0.09
+  Hallucinated fast      horizon 0.006 = 0.05 T_fast   |log r^2| 0.03
